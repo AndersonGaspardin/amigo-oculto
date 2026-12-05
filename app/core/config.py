@@ -17,4 +17,20 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-templates = Jinja2Templates(directory="app/templates")
+
+
+class CompatTemplates(Jinja2Templates):
+    """Aceita TemplateResponse("x.html", {"request": request, ...}) (formato
+    antigo) e o formato novo do Starlette (request como primeiro argumento)."""
+
+    def TemplateResponse(self, *args, **kwargs):
+        if args and isinstance(args[0], str):
+            name = args[0]
+            context = args[1] if len(args) > 1 else kwargs.pop("context", {})
+            request = context.get("request")
+            rest = args[2:]
+            return super().TemplateResponse(request, name, context, *rest, **kwargs)
+        return super().TemplateResponse(*args, **kwargs)
+
+
+templates = CompatTemplates(directory="app/templates")
