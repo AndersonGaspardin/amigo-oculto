@@ -65,7 +65,7 @@
         <button type="submit">♻️ Reativar grupo</button>
     </form>
 {% elif not draws_exist %}
-    <form action="/draws/run/{{ group.id }}" method="get">
+    <form action="/draws/run/{{ group.id }}" method="post">
         <button type="submit" class="btn-primary">🎲 Realizar Sorteio</button>
     </form>
 {% else %}
@@ -80,6 +80,10 @@
 {% endif %}
 
 <p><a href="/">← Voltar</a></p>
+
+<form action="/logout" method="post" class="inline-form">
+    <button type="submit" class="btn-link-danger">Sair</button>
+</form>
 
 </div>
 </body>

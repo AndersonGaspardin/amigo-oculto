@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="christmas-bg">
+<div class="card">
+
+    <h1>🔐 Área do organizador</h1>
+
+    {% if error %}
+    <p class="banner-inactive">{{ error }}</p>
+    {% endif %}
+
+    <form action="/login" method="post" class="form">
+        <input type="hidden" name="next" value="{{ next }}">
+        <input name="password" type="password" placeholder="Senha" autocomplete="current-password" required autofocus>
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="muted">Participantes não precisam de login: use o link secreto recebido.</p>
+
+</div>
+</body>
+</html>

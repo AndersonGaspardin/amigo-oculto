@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.services.draw_service import perform_draw
 from app.models import Participant, Draw, Group
 from app.core.config import templates
+from app.core.auth import require_admin
 from app.database import get_db
 
 router = APIRouter()
@@ -20,7 +21,7 @@ def _invalid(request: Request):
 
 
 # ---------- EXECUTAR O SORTEIO ----------
-@router.get("/run/{group_id}")
+@router.post("/run/{group_id}", dependencies=[Depends(require_admin)])
 def run_draw(group_id: int,    request: Request,
  db: Session = Depends(get_db)):
     group = db.query(Group).filter(Group.id == group_id).first()
@@ -31,7 +32,11 @@ def run_draw(group_id: int,    request: Request,
 
 
 # ---------- RESULTADO POR ID (APENAS PARA ADM) ----------
-@router.get("/participant/{participant_id}", response_class=HTMLResponse)
+@router.get(
+    "/participant/{participant_id}",
+    response_class=HTMLResponse,
+    dependencies=[Depends(require_admin)],
+)
 def show_result_by_id(
     participant_id: int, request: Request, db: Session = Depends(get_db)
 ):
