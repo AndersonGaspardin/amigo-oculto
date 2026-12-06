@@ -63,3 +63,20 @@ button:hover {
     background: none;
     color: #ff0000;
 }
+
+
+.banner-inactive {
+    background: #fff3cd;
+    border: 1px solid #e0b100;
+    border-radius: 6px;
+    padding: 8px 12px;
+}
+
+.tag-inactive {
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 10px;
+    background: #999;
+    color: #fff;
+    font-size: 0.8em;
+}

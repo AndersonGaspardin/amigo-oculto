@@ -40,3 +40,26 @@ def group_page(group_id: int, request: Request, db: Session = Depends(get_db)):
     participants = db.query(Participant).filter(Participant.group_id == group_id).order_by(Participant.created_at).all()
     draws_exist = db.query(Draw).filter(Draw.group_id == group_id).first() is not None
     return templates.TemplateResponse("group.html", {"request": request, "group": g, "participants": participants, "draws_exist": draws_exist})
+
+
+
+# DESATIVAR GRUPO (POST /groups/{group_id}/deactivate)
+@router.post("/{group_id}/deactivate")
+def deactivate_group(group_id: int, request: Request, db: Session = Depends(get_db)):
+    g = db.query(Group).filter(Group.id == group_id).first()
+    if not g:
+        return templates.TemplateResponse("not_found.html", {"request": request, "message": "Grupo não encontrado."})
+    g.active = False
+    db.commit()
+    return RedirectResponse(url=f"/groups/{group_id}", status_code=303)
+
+
+# REATIVAR GRUPO (POST /groups/{group_id}/reactivate)
+@router.post("/{group_id}/reactivate")
+def reactivate_group(group_id: int, request: Request, db: Session = Depends(get_db)):
+    g = db.query(Group).filter(Group.id == group_id).first()
+    if not g:
+        return templates.TemplateResponse("not_found.html", {"request": request, "message": "Grupo não encontrado."})
+    g.active = True
+    db.commit()
+    return RedirectResponse(url=f"/groups/{group_id}", status_code=303)

@@ -27,6 +27,9 @@ def add_participant(
             {"request": request, "message": "Grupo não encontrado"}
         )
 
+    if not group.active:
+        return _error(request, "Este grupo está desativado.", 409)
+
     token = secrets.token_urlsafe(32)
 
     participant = Participant(
@@ -86,6 +89,9 @@ def edit_participant(
     if not participant:
         return _error(request, "Participante não encontrado.", 404)
 
+    if not participant.group.active:
+        return _error(request, "Este grupo está desativado.", 409)
+
     name = name.strip()
     if not name:
         return _error(request, "O nome não pode ficar vazio.", 400)
@@ -106,6 +112,9 @@ def delete_participant(
     participant = db.query(Participant).filter(Participant.id == participant_id).first()
     if not participant:
         return _error(request, "Participante não encontrado.", 404)
+
+    if not participant.group.active:
+        return _error(request, "Este grupo está desativado.", 409)
 
     group_id = participant.group_id
     draw_exists = db.query(Draw).filter(Draw.group_id == group_id).first() is not None

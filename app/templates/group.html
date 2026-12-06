@@ -11,6 +11,10 @@
 
 <h1>🎁 Grupo: {{ group.name }}</h1>
 
+{% if not group.active %}
+<p class="banner-inactive">🚫 <strong>Grupo desativado.</strong> Os links de sorteio deste grupo estão invalidados.</p>
+{% endif %}
+
 <p><strong>Preço mínimo:</strong> {{ group.price or "—" }}</p>
 <p><strong>Horário:</strong> {{ group.time or "—" }}</p>
 <p><strong>Local:</strong> {{ group.place or "—" }}</p>
@@ -23,9 +27,10 @@
     {% for p in participants %}
         <li>
             {{ p.name }}
-            {% if draws_exist %}
+            {% if draws_exist and group.active %}
                 — <a href="/draws/result/{{ p.secret_token }}" target="_blank">🔗 Ver resultado</a>
             {% endif %}
+            {% if group.active %}
             <span class="participant-actions">
                 <a href="/participants/{{ p.id }}/edit">✏️ Editar</a>
                 {% if not draws_exist %}
@@ -35,25 +40,39 @@
                 </form>
                 {% endif %}
             </span>
+            {% endif %}
         </li>
     {% endfor %}
 </ul>
 
+{% if group.active %}
 <form action="/participants/add/{{ group.id }}" method="post" class="form">
     <h3>Adicionar participante</h3>
     <input name="name" placeholder="Nome" required>
     <input name="suggestion" placeholder="Sugestão de presente (opcional)">
     <button type="submit">Adicionar</button>
 </form>
+{% endif %}
 
 <hr>
 
-{% if not draws_exist %}
+{% if not group.active %}
+    <form action="/groups/{{ group.id }}/reactivate" method="post">
+        <button type="submit">♻️ Reativar grupo</button>
+    </form>
+{% elif not draws_exist %}
     <form action="/draws/run/{{ group.id }}" method="get">
         <button type="submit" class="btn-primary">🎲 Realizar Sorteio</button>
     </form>
 {% else %}
     <p class="success">✔ Sorteio realizado!</p>
+{% endif %}
+
+{% if group.active %}
+<form action="/groups/{{ group.id }}/deactivate" method="post" class="inline-form"
+      onsubmit="return confirm('Desativar este grupo? Os links de sorteio deixarão de funcionar até você reativar.');">
+    <button type="submit" class="btn-link-danger">🚫 Desativar grupo</button>
+</form>
 {% endif %}
 
 <p><a href="/">← Voltar</a></p>

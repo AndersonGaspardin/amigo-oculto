@@ -12,10 +12,20 @@ from app.database import get_db
 router = APIRouter()
 
 
+def _invalid(request: Request):
+    """Página exibida quando o grupo do sorteio foi desativado (HTTP 410)."""
+    response = templates.TemplateResponse("draw_invalid.html", {"request": request})
+    response.status_code = 410
+    return response
+
+
 # ---------- EXECUTAR O SORTEIO ----------
 @router.get("/run/{group_id}")
 def run_draw(group_id: int,    request: Request,
  db: Session = Depends(get_db)):
+    group = db.query(Group).filter(Group.id == group_id).first()
+    if group is not None and not group.active:
+        return _invalid(request)
     perform_draw(group_id, db)
     return templates.TemplateResponse("draw_done.html", {"request": request, "group": Group(id=group_id)})
 
@@ -28,6 +38,8 @@ def show_result_by_id(
     participant = db.query(Participant).filter_by(id=participant_id).first()
     if not participant:
         return HTMLResponse("Participante não encontrado", status_code=404)
+    if not participant.group.active:
+        return _invalid(request)
 
     draw = db.query(Draw).filter_by(giver_id=participant.id).first()
     if not draw:
@@ -54,6 +66,9 @@ def show_result_by_token(
 
     if not participant:
         return HTMLResponse("Token inválido.", status_code=404)
+
+    if not participant.group.active:
+        return _invalid(request)
 
     draw = db.query(Draw).filter_by(giver_id=participant.id).first()
     if not draw:

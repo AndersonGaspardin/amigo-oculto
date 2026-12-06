@@ -33,6 +33,7 @@
                         <a href="/groups/{{ g.id }}">
                             🎁 {{ g.name }} — criado em {{ g.created_at.strftime('%d/%m/%Y %H:%M') }}
                         </a>
+                        {% if not g.active %}<span class="tag-inactive">desativado</span>{% endif %}
                     </li>
                 {% endfor %}
             </ul>
