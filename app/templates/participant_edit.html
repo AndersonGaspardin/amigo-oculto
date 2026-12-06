@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar participante</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="christmas-bg">
+<div class="card">
+
+    <h1>✏️ Editar participante</h1>
+    <p>Grupo: <strong>{{ group.name }}</strong></p>
+
+    <form action="/participants/{{ participant.id }}/edit" method="post" class="form">
+        <input name="name" value="{{ participant.name }}" placeholder="Nome" required>
+        <input name="suggestion" value="{{ participant.suggestion or '' }}" placeholder="Sugestão de presente (opcional)">
+        <button type="submit">Salvar</button>
+    </form>
+
+    <p><a href="/groups/{{ group.id }}">← Cancelar</a></p>
+
+</div>
+</body>
+</html>

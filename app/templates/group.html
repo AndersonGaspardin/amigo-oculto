@@ -26,6 +26,15 @@
             {% if draws_exist %}
                 — <a href="/draws/result/{{ p.secret_token }}" target="_blank">🔗 Ver resultado</a>
             {% endif %}
+            <span class="participant-actions">
+                <a href="/participants/{{ p.id }}/edit">✏️ Editar</a>
+                {% if not draws_exist %}
+                <form action="/participants/{{ p.id }}/delete" method="post" class="inline-form"
+                      onsubmit="return confirm('Remover {{ p.name|e }} do grupo?');">
+                    <button type="submit" class="btn-link-danger">🗑️ Remover</button>
+                </form>
+                {% endif %}
+            </span>
         </li>
     {% endfor %}
 </ul>

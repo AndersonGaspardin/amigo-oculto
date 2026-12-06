@@ -37,3 +37,29 @@ button:hover {
     color: green;
     font-size: 24px;
 }
+
+
+.participant-actions {
+    margin-left: 10px;
+    font-size: 0.9em;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.btn-link-danger {
+    background: none;
+    border: none;
+    color: #a00000;
+    padding: 0;
+    margin-left: 8px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: inherit;
+}
+
+.btn-link-danger:hover {
+    background: none;
+    color: #ff0000;
+}
