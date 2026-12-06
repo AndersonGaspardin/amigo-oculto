@@ -25,6 +25,7 @@ class Participant(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
     suggestion = Column(Text)
+    phone = Column(String, nullable=True)
     secret_token = Column(String, unique=True, nullable=False)
     group_id = Column(Integer, ForeignKey("groups.id"))
     created_at = Column(DateTime, default=datetime.utcnow)

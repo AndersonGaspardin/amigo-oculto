@@ -32,6 +32,9 @@
             {% endif %}
             {% if group.active %}
             <span class="participant-actions">
+                {% if draws_exist %}
+                <a href="/participants/{{ p.id }}/whatsapp" target="_blank" rel="noopener" class="btn-whatsapp">📲 WhatsApp{% if not p.phone %} (escolher contato){% endif %}</a>
+                {% endif %}
                 <a href="/participants/{{ p.id }}/edit">✏️ Editar</a>
                 {% if not draws_exist %}
                 <form action="/participants/{{ p.id }}/delete" method="post" class="inline-form"
@@ -50,6 +53,7 @@
     <h3>Adicionar participante</h3>
     <input name="name" placeholder="Nome" required>
     <input name="suggestion" placeholder="Sugestão de presente (opcional)">
+    <input name="phone" type="tel" placeholder="WhatsApp com DDD (opcional) ex.: (11) 91234-5678">
     <button type="submit">Adicionar</button>
 </form>
 {% endif %}

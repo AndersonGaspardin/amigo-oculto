@@ -80,3 +80,18 @@ button:hover {
     color: #fff;
     font-size: 0.8em;
 }
+
+
+.btn-whatsapp {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    background: #25d366;
+    color: #fff !important;
+    text-decoration: none;
+    margin-right: 8px;
+}
+
+.btn-whatsapp:hover {
+    background: #1da851;
+}

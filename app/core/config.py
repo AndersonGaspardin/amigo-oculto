@@ -19,6 +19,17 @@ class Settings(BaseSettings):
 settings = Settings()
 
 
+def public_base_url(request) -> str:
+    """URL pública do app: PUBLIC_BASE_URL, depois RENDER_EXTERNAL_URL
+    (definida automaticamente pelo Render) e, por fim, a do request."""
+    url = (
+        os.getenv("PUBLIC_BASE_URL")
+        or os.getenv("RENDER_EXTERNAL_URL")
+        or str(request.base_url)
+    )
+    return url.rstrip("/")
+
+
 class CompatTemplates(Jinja2Templates):
     """Aceita TemplateResponse("x.html", {"request": request, ...}) (formato
     antigo) e o formato novo do Starlette (request como primeiro argumento)."""

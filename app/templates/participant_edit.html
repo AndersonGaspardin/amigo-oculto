@@ -15,6 +15,11 @@
     <form action="/participants/{{ participant.id }}/edit" method="post" class="form">
         <input name="name" value="{{ participant.name }}" placeholder="Nome" required>
         <input name="suggestion" value="{{ participant.suggestion or '' }}" placeholder="Sugestão de presente (opcional)">
+        <input name="phone" type="tel"
+               placeholder="{{ 'Novo WhatsApp (vazio mantém o atual)' if participant.phone else 'WhatsApp com DDD (opcional)' }}">
+        {% if participant.phone %}
+        <label><input type="checkbox" name="remove_phone" value="1"> Remover telefone cadastrado</label>
+        {% endif %}
         <button type="submit">Salvar</button>
     </form>
 
