@@ -44,3 +44,17 @@ class Draw(Base):
     group = relationship("Group", back_populates="draws")
     giver = relationship("Participant", foreign_keys=[giver_id])
     receiver = relationship("Participant", foreign_keys=[receiver_id])
+
+
+class Restriction(Base):
+    """Par de participantes que não podem se tirar (nos dois sentidos).
+    Guardado com a_id < b_id para evitar duplicatas."""
+    __tablename__ = "restrictions"
+
+    id = Column(Integer, primary_key=True, index=True)
+    group_id = Column(Integer, ForeignKey("groups.id"), nullable=False)
+    a_id = Column(Integer, ForeignKey("participants.id", ondelete="CASCADE"), nullable=False)
+    b_id = Column(Integer, ForeignKey("participants.id", ondelete="CASCADE"), nullable=False)
+
+    a = relationship("Participant", foreign_keys=[a_id])
+    b = relationship("Participant", foreign_keys=[b_id])

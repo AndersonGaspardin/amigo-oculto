@@ -82,7 +82,16 @@ input[type="text"], input[type="tel"], input[type="password"], input:not([type])
     border-radius: 10px;
     transition: border-color .15s, box-shadow .15s;
 }
-input:focus {
+select {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+}
+select:focus, input:focus {
     outline: none;
     border-color: var(--green);
     box-shadow: 0 0 0 3px rgba(31, 93, 70, .18);

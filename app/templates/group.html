@@ -60,6 +60,36 @@
 </form>
 {% endif %}
 
+{% if group.active and not draws_exist and participants|length >= 2 %}
+<h2>Restrições</h2>
+<p class="muted">Quem não deve se tirar (vale nos dois sentidos: se A não tira B, B também não tira A).</p>
+
+{% if restrictions %}
+<ul class="participant-list">
+    {% for r in restrictions %}
+    <li>
+        <span class="p-name">🚫 {{ r.a.name }} ↔ {{ r.b.name }}</span>
+        <form action="/groups/{{ group.id }}/restrictions/{{ r.id }}/delete" method="post" class="inline-form">
+            <button type="submit" class="btn-link-danger">Remover</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form action="/groups/{{ group.id }}/restrictions" method="post" class="form">
+    <select name="a_id" required>
+        <option value="" disabled selected>Quem…</option>
+        {% for p in participants %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+    </select>
+    <select name="b_id" required>
+        <option value="" disabled selected>não pode tirar / ser tirado por…</option>
+        {% for p in participants %}<option value="{{ p.id }}">{{ p.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">➕ Adicionar restrição</button>
+</form>
+{% endif %}
+
 <hr>
 
 {% if not group.active %}

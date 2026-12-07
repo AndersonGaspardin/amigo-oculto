@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.models import Participant, Group, Draw
+from app.models import Participant, Group, Draw, Restriction
 from app.core.config import templates, public_base_url
 from app.services.whatsapp import build_message, build_whatsapp_url, normalize_phone
 
@@ -146,6 +146,9 @@ def delete_participant(
             409,
         )
 
+    db.query(Restriction).filter(
+        (Restriction.a_id == participant.id) | (Restriction.b_id == participant.id)
+    ).delete(synchronize_session=False)
     db.delete(participant)
     db.commit()
 

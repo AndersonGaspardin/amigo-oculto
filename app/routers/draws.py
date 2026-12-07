@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 from sqlalchemy.orm import Session
 
-from app.services.draw_service import perform_draw
+from app.services.draw_service import perform_draw, DrawImpossible
 from app.models import Participant, Draw, Group
 from app.core.config import templates
 from app.core.auth import require_admin
@@ -20,6 +20,14 @@ def _invalid(request: Request):
     return response
 
 
+def _draw_error(request: Request, message: str):
+    response = templates.TemplateResponse(
+        "not_found.html", {"request": request, "message": message}
+    )
+    response.status_code = 409
+    return response
+
+
 # ---------- EXECUTAR O SORTEIO ----------
 @router.post("/run/{group_id}", dependencies=[Depends(require_admin)])
 def run_draw(group_id: int,    request: Request,
@@ -27,7 +35,16 @@ def run_draw(group_id: int,    request: Request,
     group = db.query(Group).filter(Group.id == group_id).first()
     if group is not None and not group.active:
         return _invalid(request)
-    perform_draw(group_id, db)
+    if db.query(Draw).filter(Draw.group_id == group_id).first() is not None:
+        return _draw_error(request, "O sorteio deste grupo já foi realizado.")
+    try:
+        perform_draw(group_id, db)
+    except DrawImpossible as exc:
+        return _draw_error(
+            request,
+            str(exc) or "Não existe sorteio possível com as restrições atuais. "
+            "Remova alguma restrição e tente novamente.",
+        )
     return templates.TemplateResponse("draw_done.html", {"request": request, "group": Group(id=group_id)})
 
 
