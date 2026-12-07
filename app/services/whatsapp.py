@@ -21,10 +21,16 @@ def normalize_phone(raw: Optional[str]) -> Optional[str]:
     raise ValueError("Telefone inválido. Use DDD + número, ex.: (11) 91234-5678.")
 
 
+def _bold(text: str) -> str:
+    """Negrito do WhatsApp (*texto*). Asteriscos do próprio texto são removidos
+    para não quebrar a formatação."""
+    return f"*{text.replace('*', '').strip()}*"
+
+
 def build_message(name: str, group_name: str, result_url: str) -> str:
     return (
-        f"Olá, {name}! 🎁\n"
-        f"O sorteio do amigo oculto \"{group_name}\" foi realizado.\n"
+        f"Olá, {_bold(name)}! 🎁\n"
+        f"O sorteio do {_bold("amigo oculto " + group_name)} foi realizado.\n"
         f"Veja quem você tirou neste link secreto (não compartilhe):\n"
         f"{result_url}"
     )
