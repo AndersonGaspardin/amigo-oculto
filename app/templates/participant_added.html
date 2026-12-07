@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Participante Adicionado</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -18,14 +19,12 @@
     {% if participant.suggestion %}
         <p><strong>Sugestão de presente:</strong> {{ participant.suggestion }}</p>
     {% else %}
-        <p><em>Nenhuma sugestão de presente informada.</em></p>
+        <p class="muted"><em>Nenhuma sugestão de presente informada.</em></p>
     {% endif %}
 
     <hr>
 
-    <a href="/groups/{{ group.id }}">
-        <button>← Voltar ao grupo</button>
-    </a>
+    <a class="btn" href="/groups/{{ group.id }}">← Voltar ao grupo</a>
 
 </div>
 </body>

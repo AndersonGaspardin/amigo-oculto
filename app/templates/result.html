@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Seu Amigo Oculto</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -9,27 +10,27 @@
 <body class="christmas-bg">
 <div class="card">
 
-<h1>🎅 Seu Amigo Oculto</h1>
+<h1>🎅 Olá, {{ giver.name }}!</h1>
 
-<h2>Olá, {{ giver.name }}!</h2>
+<div class="reveal">
+    <small>Você tirou</small>
+    <h2 class="highlight">🎁 {{ receiver.name }}</h2>
+    {% if receiver.suggestion %}
+    <p><strong>Sugestão de presente:</strong> {{ receiver.suggestion }}</p>
+    {% else %}
+    <p class="muted"><em>Nenhuma sugestão informada.</em></p>
+    {% endif %}
+</div>
 
-<p>Você tirou:</p>
+<h3>Regras do grupo</h3>
 
-<h2 class="highlight">🎁 {{ receiver.name }}</h2>
+<div class="chips">
+    <span class="chip">💰 <b>Preço mínimo:</b> {{ group.price or "—" }}</span>
+    <span class="chip">🕗 <b>Horário:</b> {{ group.time or "—" }}</span>
+    <span class="chip">📍 <b>Local:</b> {{ group.place or "—" }}</span>
+</div>
 
-{% if receiver.suggestion %}
-<p><strong>Sugestão de presente:</strong> {{ receiver.suggestion }}</p>
-{% else %}
-<p><em>Nenhuma sugestão informada.</em></p>
-{% endif %}
-
-<hr>
-
-<h3>Regras do grupo:</h3>
-
-<p><strong>Preço mínimo:</strong> {{ group.price or "—" }}</p>
-<p><strong>Horário:</strong> {{ group.time or "—" }}</p>
-<p><strong>Local:</strong> {{ group.place or "—" }}</p>
+<p class="muted" style="margin-top:18px">🤫 É segredo! Não conte para ninguém quem você tirou.</p>
 
 </div>
 </body>

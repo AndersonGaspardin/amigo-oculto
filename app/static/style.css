@@ -1,97 +1,260 @@
-body.christmas-bg {
-    background: url('/static/christmas-bg.jpg') center/cover no-repeat fixed;
-    font-family: Arial, sans-serif;
+/* ───────── Tokens ───────── */
+:root {
+    --red: #b3202a;
+    --red-dark: #8a141d;
+    --green: #1f5d46;
+    --green-dark: #143d2e;
+    --gold: #d9a441;
+    --cream: #fffaf2;
+    --ink: #2a2321;
+    --muted: #7a6f69;
+    --line: #eadfd2;
+    --danger: #a3262d;
+    --wa: #1faa59;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(20, 30, 25, .28);
 }
 
+* { box-sizing: border-box; }
+
+/* ───────── Base ───────── */
+body.christmas-bg {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+    background:
+        linear-gradient(160deg, rgba(20, 61, 46, .88), rgba(138, 20, 29, .82)),
+        url('/static/christmas-bg.jpg') center/cover no-repeat fixed;
+    background-color: var(--green-dark);
+}
+
+/* ───────── Card ───────── */
 .card {
-    max-width: 600px;
-    margin: 40px auto;
-    padding: 25px;
-    background: rgba(255, 255, 255, 0.92);
-    border-radius: 12px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    position: relative;
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 32px 28px 28px;
+    background: var(--cream);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card::before {                       /* fita decorativa no topo */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--red) 0 24px, var(--gold) 24px 32px, var(--green) 32px 56px, var(--gold) 56px 64px);
 }
 
 h1, h2, h3 {
-    color: #b30000;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--red-dark);
+    line-height: 1.2;
+    margin: 0 0 .5em;
 }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.3rem; margin-top: 1.4em; }
+h3 { font-size: 1.05rem; color: var(--green-dark); }
 
-button {
-    padding: 10px 20px;
-    background: #b30000;
-    color: white;
+p { margin: .5em 0; }
+a { color: var(--green); font-weight: 600; text-decoration: none; }
+a:hover { color: var(--red); text-decoration: underline; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+.muted { color: var(--muted); font-size: .9rem; }
+
+/* ───────── Forms ───────── */
+.form { display: grid; gap: 10px; margin-top: 12px; }
+
+input[type="text"], input[type="tel"], input[type="password"], input:not([type]) {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .15s, box-shadow .15s;
+}
+input:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(31, 93, 70, .18);
+}
+label { font-size: .92rem; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+
+/* ───────── Buttons ───────── */
+button, .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 22px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--red);
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, transform .05s;
 }
+button:hover, .btn:hover { background: var(--red-dark); color: #fff; text-decoration: none; }
+button:active { transform: translateY(1px); }
 
-button:hover {
-    background: #7a0000;
-}
-
-.groups-list li, .participant-list li {
-    margin: 6px 0;
-}
-
-.highlight {
-    color: green;
-    font-size: 24px;
-}
-
-
-.participant-actions {
-    margin-left: 10px;
-    font-size: 0.9em;
-}
-
-.inline-form {
-    display: inline;
-}
+.btn-primary { background: var(--green); width: 100%; padding: 14px; font-size: 1.05rem; }
+.btn-primary:hover { background: var(--green-dark); }
 
 .btn-link-danger {
     background: none;
-    border: none;
-    color: #a00000;
-    padding: 0;
-    margin-left: 8px;
-    cursor: pointer;
-    text-decoration: underline;
-    font-size: inherit;
+    color: var(--danger);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: .88rem;
+    font-weight: 600;
 }
+.btn-link-danger:hover { background: rgba(163, 38, 45, .1); color: var(--danger); }
 
-.btn-link-danger:hover {
-    background: none;
-    color: #ff0000;
+.inline-form { display: inline; }
+
+/* ───────── Index: groups list ───────── */
+.groups-list, .participant-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+
+.groups-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: box-shadow .15s, transform .15s;
 }
-
-
-.banner-inactive {
-    background: #fff3cd;
-    border: 1px solid #e0b100;
-    border-radius: 6px;
-    padding: 8px 12px;
-}
+.groups-list li:hover { box-shadow: 0 6px 16px rgba(0,0,0,.08); transform: translateY(-1px); }
+.groups-list li a { flex: 1; color: var(--ink); }
+.groups-list li a small { display: block; color: var(--muted); font-weight: 400; }
 
 .tag-inactive {
-    margin-left: 8px;
-    padding: 1px 8px;
-    border-radius: 10px;
-    background: #999;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #8d8580;
     color: #fff;
-    font-size: 0.8em;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
+/* ───────── Group page ───────── */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.chip {
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: .88rem;
+}
+.chip b { color: var(--green-dark); }
+
+.banner-inactive {
+    background: #fff4d6;
+    border: 1px solid #e3b43c;
+    border-left-width: 5px;
+    border-radius: 10px;
+    padding: 10px 14px;
+}
+
+.participant-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.avatar {
+    flex: none;
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+}
+.p-name { flex: 1; min-width: 120px; font-weight: 600; }
+
+.participant-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: .88rem;
+    margin-left: auto;
+}
 
 .btn-whatsapp {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 12px;
-    background: #25d366;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--wa);
     color: #fff !important;
-    text-decoration: none;
-    margin-right: 8px;
+    font-size: .85rem;
+    text-decoration: none !important;
+}
+.btn-whatsapp:hover { background: #168a47; }
+
+.success {
+    padding: 14px;
+    text-align: center;
+    background: #e5f3ec;
+    color: var(--green-dark);
+    border-radius: 10px;
+    font-weight: 700;
 }
 
-.btn-whatsapp:hover {
-    background: #1da851;
+.footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+/* ───────── Result (revelação) ───────── */
+.reveal {
+    margin: 18px 0;
+    padding: 26px 18px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, #fff4dc);
+    border: 2px dashed var(--gold);
+    border-radius: 16px;
+}
+.reveal small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+.highlight {
+    margin: 6px 0 0;
+    color: var(--green-dark);
+    font-size: 2.1rem;
+}
+.rules { display: grid; gap: 8px; }
+
+/* ───────── Mobile ───────── */
+@media (max-width: 520px) {
+    body.christmas-bg { padding: 12px 10px 32px; }
+    .card { margin: 8px auto; padding: 26px 18px 22px; }
+    h1 { font-size: 1.6rem; }
+    .participant-actions { margin-left: 0; width: 100%; }
 }

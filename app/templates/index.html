@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>🎄 Amigo Oculto</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -9,6 +10,7 @@
 <body class="christmas-bg">
 <div class="card">
     <h1>🎄 Amigo Oculto</h1>
+    <p class="muted">Crie um grupo, adicione participantes e sorteie. Cada pessoa recebe um link secreto.</p>
 
     <section>
         <h2>Criar novo grupo</h2>
@@ -18,7 +20,7 @@
             <input name="price" placeholder="Preço mínimo sugerido (ex: R$50)">
             <input name="time" placeholder="Horário (ex: 20:00)">
             <input name="place" placeholder="Local (ex: Casa do João)">
-            <button type="submit">Criar Grupo</button>
+            <button type="submit">🎁 Criar Grupo</button>
         </form>
     </section>
 
@@ -31,25 +33,24 @@
                 {% for g in groups %}
                     <li>
                         <a href="/groups/{{ g.id }}">
-                            🎁 {{ g.name }} — criado em {{ g.created_at.strftime('%d/%m/%Y %H:%M') }}
+                            🎁 {{ g.name }}
+                            <small>criado em {{ g.created_at.strftime('%d/%m/%Y %H:%M') }}</small>
                         </a>
                         {% if not g.active %}<span class="tag-inactive">desativado</span>{% endif %}
                     </li>
                 {% endfor %}
             </ul>
         {% else %}
-            <p>Nenhum grupo criado ainda.</p>
+            <p class="muted">Nenhum grupo criado ainda.</p>
         {% endif %}
     </section>
 
-    <form action="/logout" method="post" class="inline-form">
-        <button type="submit" class="btn-link-danger">Sair</button>
-    </form>
-
-    <p class="muted">
-        Após criar um grupo, adicione participantes e sorteie.<br>
-        Cada pessoa terá um link secreto!
-    </p>
+    <div class="footer-links">
+        <span></span>
+        <form action="/logout" method="post" class="inline-form">
+            <button type="submit" class="btn-link-danger">Sair</button>
+        </form>
+    </div>
 </div>
 </body>
 </html>

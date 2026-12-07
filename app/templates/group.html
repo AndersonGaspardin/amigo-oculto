@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Grupo: {{ group.name }}</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -9,30 +10,29 @@
 <body class="christmas-bg">
 <div class="card">
 
-<h1>🎁 Grupo: {{ group.name }}</h1>
+<h1>🎁 {{ group.name }}</h1>
 
 {% if not group.active %}
 <p class="banner-inactive">🚫 <strong>Grupo desativado.</strong> Os links de sorteio deste grupo estão invalidados.</p>
 {% endif %}
 
-<p><strong>Preço mínimo:</strong> {{ group.price or "—" }}</p>
-<p><strong>Horário:</strong> {{ group.time or "—" }}</p>
-<p><strong>Local:</strong> {{ group.place or "—" }}</p>
+<div class="chips">
+    <span class="chip">💰 <b>Preço mínimo:</b> {{ group.price or "—" }}</span>
+    <span class="chip">🕗 <b>Horário:</b> {{ group.time or "—" }}</span>
+    <span class="chip">📍 <b>Local:</b> {{ group.place or "—" }}</span>
+</div>
 
-<hr>
-
-<h2>Participantes</h2>
+<h2>Participantes ({{ participants|length }})</h2>
 
 <ul class="participant-list">
     {% for p in participants %}
         <li>
-            {{ p.name }}
-            {% if draws_exist and group.active %}
-                — <a href="/draws/result/{{ p.secret_token }}" target="_blank">🔗 Ver resultado</a>
-            {% endif %}
+            <span class="avatar">{{ (p.name or '?')[:1]|upper }}</span>
+            <span class="p-name">{{ p.name }}</span>
             {% if group.active %}
             <span class="participant-actions">
                 {% if draws_exist %}
+                <a href="/draws/result/{{ p.secret_token }}" target="_blank">🔗 Resultado</a>
                 <a href="/participants/{{ p.id }}/whatsapp" target="_blank" rel="noopener" class="btn-whatsapp">📲 WhatsApp{% if not p.phone %} (escolher contato){% endif %}</a>
                 {% endif %}
                 <a href="/participants/{{ p.id }}/edit">✏️ Editar</a>
@@ -45,6 +45,8 @@
             </span>
             {% endif %}
         </li>
+    {% else %}
+        <li class="muted">Nenhum participante ainda.</li>
     {% endfor %}
 </ul>
 
@@ -54,7 +56,7 @@
     <input name="name" placeholder="Nome" required>
     <input name="suggestion" placeholder="Sugestão de presente (opcional)">
     <input name="phone" type="tel" placeholder="WhatsApp com DDD (opcional) ex.: (11) 91234-5678">
-    <button type="submit">Adicionar</button>
+    <button type="submit">➕ Adicionar</button>
 </form>
 {% endif %}
 
@@ -62,7 +64,7 @@
 
 {% if not group.active %}
     <form action="/groups/{{ group.id }}/reactivate" method="post">
-        <button type="submit">♻️ Reativar grupo</button>
+        <button type="submit" class="btn-primary">♻️ Reativar grupo</button>
     </form>
 {% elif not draws_exist %}
     <form action="/draws/run/{{ group.id }}" method="post">
@@ -72,18 +74,20 @@
     <p class="success">✔ Sorteio realizado!</p>
 {% endif %}
 
-{% if group.active %}
-<form action="/groups/{{ group.id }}/deactivate" method="post" class="inline-form"
-      onsubmit="return confirm('Desativar este grupo? Os links de sorteio deixarão de funcionar até você reativar.');">
-    <button type="submit" class="btn-link-danger">🚫 Desativar grupo</button>
-</form>
-{% endif %}
-
-<p><a href="/">← Voltar</a></p>
-
-<form action="/logout" method="post" class="inline-form">
-    <button type="submit" class="btn-link-danger">Sair</button>
-</form>
+<div class="footer-links">
+    <a href="/">← Voltar</a>
+    <span>
+        {% if group.active %}
+        <form action="/groups/{{ group.id }}/deactivate" method="post" class="inline-form"
+              onsubmit="return confirm('Desativar este grupo? Os links de sorteio deixarão de funcionar até você reativar.');">
+            <button type="submit" class="btn-link-danger">🚫 Desativar grupo</button>
+        </form>
+        {% endif %}
+        <form action="/logout" method="post" class="inline-form">
+            <button type="submit" class="btn-link-danger">Sair</button>
+        </form>
+    </span>
+</div>
 
 </div>
 </body>
